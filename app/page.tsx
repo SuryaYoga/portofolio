@@ -39,17 +39,294 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="bg-white text-black overflow-x-hidden">
+    <main
+      className="overflow-x-hidden"
+      style={{ fontFamily: "'Poppins', sans-serif", backgroundColor: "white", color: "black" }}
+    >
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap');
+        html { font-size: 62.5%; }
+
+        .typewriter-cursor {
+          color: lightblue;
+          border-right: 3px solid lightblue;
+          padding-right: 4px;
+          animation: kursor 0.6s infinite;
+        }
+        @keyframes kursor {
+          0%, 100% { border-color: lightblue; }
+          50% { border-color: transparent; }
+        }
+
+        .bar-fill {
+          height: 100%;
+          background: linear-gradient(90deg, lightblue, #87ceeb);
+          border-radius: 4px;
+          animation: isiBar 1.2s ease both;
+        }
+        @keyframes isiBar {
+          from { width: 0 !important; }
+        }
+
+        .logo-text {
+          font-size: 3rem;
+          color: lightblue;
+          font-weight: 800;
+          cursor: pointer;
+          transition: transform 0.3s;
+          display: inline-block;
+          letter-spacing: 0.1em;
+        }
+        .logo-text:hover { transform: scale(1.1); }
+
+        .nav-link {
+          font-size: 1.6rem;
+          color: #333;
+          margin-left: 3.5rem;
+          font-weight: 500;
+          transition: 0.3s ease;
+          border-bottom: 3px solid transparent;
+          padding-bottom: 4px;
+          text-decoration: none;
+        }
+        .nav-link:hover {
+          color: lightblue;
+          border-bottom: 3px solid lightblue;
+        }
+
+        .hamburger-line {
+          display: block;
+          width: 25px;
+          height: 3px;
+          background-color: lightblue;
+          border-radius: 3px;
+          transition: 0.3s ease;
+        }
+
+        .gambar-profil {
+          border-radius: 50%;
+          box-shadow: 0 0 30px rgba(173,216,230,0.7), 0 0 60px rgba(173,216,230,0.3);
+          cursor: pointer;
+          transition: 0.3s ease;
+          width: 32vw;
+        }
+        .gambar-profil:hover {
+          box-shadow: 0 0 50px rgba(173,216,230,0.9), 0 0 80px rgba(173,216,230,0.5);
+          transform: scale(1.02);
+        }
+
+        .h1-hero {
+          font-size: 6rem;
+          font-weight: 700;
+          line-height: 1.3;
+          margin-bottom: 0;
+        }
+        .h1-hero span { color: lightblue; }
+
+        .teks-animasi-wrap {
+          font-size: 3.2rem;
+          font-weight: 600;
+          margin-bottom: 1.5rem;
+          min-height: 9rem;
+          line-height: 1.4;
+        }
+
+        .konten-p {
+          font-size: 1.6rem;
+          color: #555;
+          max-width: 480px;
+          line-height: 1.8;
+          margin-bottom: 1rem;
+        }
+
+        .sosial-link {
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+          width: 4rem;
+          height: 4rem;
+          background-color: transparent;
+          border: 0.2rem solid #bbb;
+          font-size: 1.8rem;
+          border-radius: 50%;
+          margin: 2.5rem 1.5rem 2.5rem 0;
+          color: #555;
+          transition: 0.3s ease;
+          text-decoration: none;
+        }
+        .sosial-link:hover {
+          color: white;
+          background-color: lightblue;
+          border-color: lightblue;
+          transform: scale(1.3) translateY(-5px);
+          box-shadow: 0 0 20px rgba(173,216,230,0.8);
+        }
+
+        .tombol {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 1rem 2.8rem;
+          background-color: white;
+          border-radius: 4rem;
+          font-size: 1.6rem;
+          color: lightblue;
+          letter-spacing: 0.2rem;
+          font-weight: 600;
+          border: 2px solid lightblue;
+          transition: 0.3s ease;
+          cursor: pointer;
+          text-decoration: none;
+        }
+        .tombol:hover {
+          background-color: lightblue;
+          color: white;
+          box-shadow: 0 0 25px rgba(173,216,230,0.7);
+          transform: scale(1.03);
+        }
+
+        .judul-section {
+          text-align: center;
+          margin-bottom: 5rem;
+        }
+        .judul-section span {
+          font-size: 4rem;
+          font-weight: 700;
+          color: black;
+          border-bottom: 3px solid lightblue;
+          padding-bottom: 8px;
+        }
+
+        .topik {
+          font-size: 2.4rem;
+          font-weight: 600;
+          color: lightblue;
+          margin-bottom: 1.5rem;
+        }
+
+        .tentang-p {
+          font-size: 1.6rem;
+          color: #444;
+          line-height: 1.9;
+          margin-bottom: 3rem;
+        }
+
+        .kotak-keahlian-item {
+          background: linear-gradient(135deg, #f0f9ff, #ffffff);
+          border: 2px solid rgba(173,216,230,0.6);
+          border-radius: 0.8rem;
+          padding: 2rem 2.5rem;
+          transition: 0.3s ease;
+          margin-bottom: 2rem;
+        }
+        .kotak-keahlian-item:last-child { margin-bottom: 0; }
+        .kotak-keahlian-item:hover {
+          border-color: lightblue;
+          box-shadow: 0 4px 20px rgba(173,216,230,0.4);
+          transform: translateX(4px);
+        }
+        .skill-nama {
+          font-size: 1.5rem;
+          font-weight: 600;
+          color: black;
+          margin-bottom: 0.5rem;
+        }
+        .skill-persen {
+          font-size: 1.4rem;
+          color: lightblue;
+          font-weight: 700;
+          margin-bottom: 0.8rem;
+        }
+
+        .pengalaman-box {
+          display: inline-flex;
+          align-items: center;
+          gap: 1.5rem;
+          padding: 2rem 3rem;
+          border: 2px solid lightblue;
+          border-radius: 0.8rem;
+          background: linear-gradient(135deg, #f0f9ff, #e0f4ff);
+          box-shadow: 0 4px 16px rgba(173,216,230,0.3);
+        }
+        .angka { font-size: 5rem; font-weight: 800; color: lightblue; line-height: 1; }
+        .keterangan { font-size: 1.4rem; color: #555; line-height: 1.6; }
+
+        .layanan-card {
+          padding: 4rem 3rem;
+          background: white;
+          border: 2px solid rgba(173,216,230,0.5);
+          border-radius: 1rem;
+          transition: 0.4s ease;
+          text-align: center;
+          box-shadow: 0 2px 12px rgba(173,216,230,0.15);
+        }
+        .layanan-card:hover {
+          transform: translateY(-8px);
+          border-color: lightblue;
+          box-shadow: 0 12px 32px rgba(173,216,230,0.4);
+        }
+        .layanan-ikon { font-size: 3.5rem; color: lightblue; margin-bottom: 1.5rem; }
+        .layanan-topik {
+          font-size: 1.8rem;
+          font-weight: 600;
+          color: black;
+          margin-bottom: 1rem;
+        }
+        .layanan-p { font-size: 1.4rem; color: #555; line-height: 1.8; }
+
+        .kontak-topik { font-size: 2.6rem; font-weight: 700; color: black; margin-bottom: 1.5rem; }
+        .kontak-p { font-size: 1.6rem; color: #444; line-height: 1.8; margin-bottom: 3rem; }
+
+        footer .teks-footer span { font-size: 1.4rem; color: #555; }
+        footer .teks-footer a {
+          color: lightblue; font-weight: 600; transition: 0.3s; text-decoration: none;
+        }
+        footer .teks-footer a:hover { opacity: 0.7; }
+
+        /* MOBILE NAV */
+        .mobile-nav-link {
+          display: block;
+          font-size: 1.8rem;
+          font-weight: 500;
+          color: #333;
+          padding: 1rem 0;
+          border-bottom: 1px solid rgba(173,216,230,0.3);
+          text-decoration: none;
+          transition: 0.3s;
+        }
+        .mobile-nav-link:last-child { border-bottom: none; }
+        .mobile-nav-link:hover { color: lightblue; padding-left: 1rem; }
+
+        .gambar-tentang {
+          width: 30vw;
+          border-radius: 1rem;
+          box-shadow: 0 0 25px rgba(173,216,230,0.5);
+        }
+
+        @media (max-width: 995px) {
+          .gambar-profil { width: 60vw; }
+          .gambar-tentang { width: 60vw; margin: 0 auto; display: block; }
+          .h1-hero { font-size: 4.5rem; }
+          .teks-animasi-wrap { font-size: 2.4rem; min-height: 10rem; }
+          .konten-p { margin: 0 auto 1rem; }
+        }
+        @media (max-width: 540px) {
+          .h1-hero { font-size: 3.5rem; }
+          .teks-animasi-wrap { font-size: 2rem; min-height: 11rem; }
+        }
+      `}</style>
 
       {/* NAVIGASI */}
-      <nav className="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-b-2 border-blue-200 shadow-md shadow-blue-100">
-        <div className="flex justify-between items-center px-[9%] py-4">
-          <div className="text-4xl font-extrabold text-blue-300 tracking-widest cursor-pointer hover:scale-110 transition-transform">
-            YOGA
-          </div>
+      <nav style={{
+        position: "fixed", top: 0, left: 0, width: "100%", zIndex: 1000,
+        background: "rgba(255,255,255,0.92)", backdropFilter: "blur(10px)",
+        boxShadow: "0 2px 20px rgba(173,216,230,0.4)", borderBottom: "2px solid lightblue"
+      }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1.8rem 9%" }}>
+          <div className="logo-text">YOGA</div>
 
-          {/* Link Desktop */}
-          <div className="hidden md:flex gap-2">
+          {/* Desktop Links */}
+          <div className="hidden md:flex">
             {[
               { label: "Beranda", href: "#beranda" },
               { label: "Tentang", href: "#tentang" },
@@ -57,30 +334,34 @@ export default function Home() {
               { label: "Layanan", href: "#layanan" },
               { label: "Kontak", href: "#kontak" },
             ].map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                className="text-base font-medium text-gray-600 ml-8 border-b-2 border-transparent hover:text-blue-300 hover:border-blue-300 transition-all pb-1"
-              >
-                {label}
-              </a>
+              <a key={label} href={href} className="nav-link">{label}</a>
             ))}
           </div>
 
           {/* Hamburger */}
           <button
-            className="flex md:hidden flex-col gap-1.5 cursor-pointer p-1"
+            className="flex md:hidden flex-col cursor-pointer p-1"
+            style={{ gap: 5, background: "none", border: "none" }}
             onClick={() => setMenuTerbuka(!menuTerbuka)}
           >
-            <span className={`block w-6 h-0.5 bg-blue-300 rounded transition-all duration-300 ${menuTerbuka ? "translate-y-2 rotate-45" : ""}`}></span>
-            <span className={`block w-6 h-0.5 bg-blue-300 rounded transition-all duration-300 ${menuTerbuka ? "opacity-0" : ""}`}></span>
-            <span className={`block w-6 h-0.5 bg-blue-300 rounded transition-all duration-300 ${menuTerbuka ? "-translate-y-2 -rotate-45" : ""}`}></span>
+            <span className="hamburger-line" style={menuTerbuka ? { transform: "translateY(8px) rotate(45deg)" } : {}}></span>
+            <span className="hamburger-line" style={menuTerbuka ? { opacity: 0 } : {}}></span>
+            <span className="hamburger-line" style={menuTerbuka ? { transform: "translateY(-8px) rotate(-45deg)" } : {}}></span>
           </button>
         </div>
 
         {/* Mobile Menu */}
         {menuTerbuka && (
-          <div className="flex md:hidden flex-col px-[9%] pb-6 pt-2 border-t border-blue-100 bg-white">
+          <div style={{
+            display: "flex", flexDirection: "column",
+            padding: "2rem 9% 2rem",
+            borderLeft: "3px solid lightblue",
+            borderBottom: "3px solid lightblue",
+            borderBottomLeftRadius: "2rem",
+            background: "white",
+            boxShadow: "-4px 4px 20px rgba(173,216,230,0.4)",
+            position: "absolute", right: 0, width: "55%"
+          }}>
             {[
               { label: "Beranda", href: "#beranda" },
               { label: "Tentang", href: "#tentang" },
@@ -89,65 +370,46 @@ export default function Home() {
               { label: "Kontak", href: "#kontak" },
             ].map(({ label, href }) => (
               <a
-                key={label}
-                href={href}
-                className="block text-base font-medium text-gray-600 py-3 border-b border-blue-100 hover:text-blue-300 transition-colors"
+                key={label} href={href} className="mobile-nav-link"
                 onClick={() => setMenuTerbuka(false)}
-              >
-                {label}
-              </a>
+              >{label}</a>
             ))}
           </div>
         )}
       </nav>
 
       {/* BERANDA */}
-      <section id="beranda" className="min-h-screen flex items-center px-[9%] pt-20 bg-gradient-to-br from-white to-blue-50">
-        <div className="flex flex-col-reverse md:flex-row items-center justify-center gap-16 w-full">
-          <div className="flex-none">
-            <img
-              src="/say.png"
-              alt="Foto Yoga"
-              className="w-64 md:w-[32vw] rounded-full shadow-[0_0_30px_rgba(173,216,230,0.7)] hover:shadow-[0_0_50px_rgba(173,216,230,0.9)] hover:scale-105 transition-all duration-300 cursor-pointer"
-            />
+      <section id="beranda" style={{
+        minHeight: "100vh", padding: "5rem 9%",
+        display: "flex", justifyContent: "center", alignItems: "center",
+        background: "linear-gradient(135deg, #ffffff 60%, #e8f8ff 100%)"
+      }}>
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "8rem", width: "100%", flexWrap: "wrap-reverse" }}>
+          <div>
+            <img src="/say.png" alt="Foto Yoga" className="gambar-profil" />
           </div>
-          <div className="flex-none w-full md:w-[480px] text-center md:text-left">
-            <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-4">
-              Hei, Saya <span className="text-blue-300">Yoga</span>
-            </h1>
-            <div className="text-2xl md:text-3xl font-semibold mb-6 min-h-[5rem] md:min-h-[9rem] leading-snug">
+          <div style={{ flex: "0 0 480px", maxWidth: "100%" }}>
+            <h1 className="h1-hero">Hei, Saya <span>Yoga</span></h1>
+            <div className="teks-animasi-wrap">
               Saya seorang{" "}
-              <span className="text-blue-300 border-r-2 border-blue-300 pr-1 animate-pulse">
-                {teksAnimasi}
-              </span>
+              <span className="typewriter-cursor">{teksAnimasi}</span>
             </div>
-            <p className="text-base text-gray-500 leading-relaxed mb-4">
+            <p className="konten-p">
               Saya adalah pengembang web yang fokus membuat pengalaman digital jadi lebih menarik, simpel, dan berfungsi dengan baik.
             </p>
-            <div className="flex justify-center md:justify-start gap-4 my-8">
+            <div style={{ display: "flex", flexWrap: "wrap" }}>
               {[
                 { href: "https://github.com/SuryaYoga", icon: "fa-github" },
                 { href: "https://www.instagram.com/surya.adi.prayoga/", icon: "fa-instagram" },
                 { href: "https://www.tiktok.com/@suryaadiprayoga", icon: "fa-tiktok" },
                 { href: "https://www.youtube.com/@S.A.Y", icon: "fa-youtube" },
               ].map(({ href, icon }) => (
-                <a
-                  key={icon}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-12 h-12 rounded-full border-2 border-gray-300 text-gray-500 text-xl hover:bg-blue-300 hover:border-blue-300 hover:text-white hover:scale-125 hover:-translate-y-1 transition-all duration-300"
-                >
+                <a key={icon} href={href} target="_blank" rel="noopener noreferrer" className="sosial-link">
                   <i className={`fa-brands ${icon}`}></i>
                 </a>
               ))}
             </div>
-            <a
-              href="https://wa.me/+6285738454808"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block px-8 py-3 border-2 border-blue-300 text-blue-300 font-semibold rounded-full tracking-widest hover:bg-blue-300 hover:text-white hover:shadow-lg hover:scale-105 transition-all duration-300"
-            >
+            <a href="https://wa.me/+6285738454808" target="_blank" rel="noopener noreferrer" className="tombol">
               Hubungi Saya
             </a>
           </div>
@@ -155,61 +417,51 @@ export default function Home() {
       </section>
 
       {/* TENTANG */}
-      <section id="tentang" className="min-h-screen px-[9%] py-24 bg-blue-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-4xl md:text-5xl font-bold border-b-4 border-blue-300 pb-2">Tentang Saya</span>
-          </div>
-          <div className="flex flex-col md:flex-row items-center gap-16">
-            <div className="flex-none">
-              <img src="/say.png" alt="Foto Yoga" className="w-64 md:w-[30vw] rounded-xl shadow-lg shadow-blue-200" />
+      <section id="tentang" style={{ minHeight: "100vh", padding: "8rem 9%", backgroundColor: "#f0f9ff" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div className="judul-section"><span>Tentang Saya</span></div>
+          <div style={{ display: "flex", alignItems: "center", gap: "8rem", flexWrap: "wrap" }}>
+            <div>
+              <img src="/say.png" alt="Foto Yoga" className="gambar-tentang" />
             </div>
-            <div className="flex-1 text-center md:text-left">
-              <div className="text-2xl md:text-3xl font-semibold text-blue-300 mb-4">Desain Adalah Passion Saya</div>
-              <p className="text-base text-gray-500 leading-loose mb-8">
+            <div style={{ flex: 1 }}>
+              <div className="topik">Desain Adalah Passion Saya</div>
+              <p className="tentang-p">
                 Saya adalah seorang pengembang web dengan pengalaman lebih dari 10 tahun dalam membangun antarmuka yang indah dan responsif. Saya selalu berusaha menghadirkan solusi terbaik untuk setiap proyek.
               </p>
-              <a
-                href="/say-cv.pdf"
-                download
-                className="inline-block px-8 py-3 border-2 border-blue-300 text-blue-300 font-semibold rounded-full tracking-widest hover:bg-blue-300 hover:text-white hover:shadow-lg hover:scale-105 transition-all duration-300"
-              >
-                Unduh CV
-              </a>
+              <a href="/say-cv.pdf" download className="tombol">Unduh CV</a>
             </div>
           </div>
         </div>
       </section>
 
       {/* KEAHLIAN */}
-      <section id="keahlian" className="min-h-screen px-[9%] py-24 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-4xl md:text-5xl font-bold border-b-4 border-blue-300 pb-2">Keahlian Saya</span>
-          </div>
-          <div className="flex flex-col md:flex-row gap-16 items-start">
-            <div className="flex-1">
-              <div className="text-2xl md:text-3xl font-semibold text-blue-300 mb-4">Keahlian Mencerminkan Pengetahuan</div>
-              <p className="text-base text-gray-500 leading-loose mb-8">
+      <section id="keahlian" style={{ minHeight: "100vh", padding: "8rem 9%", backgroundColor: "white" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div className="judul-section"><span>Keahlian Saya</span></div>
+          <div style={{ display: "flex", gap: "8rem", alignItems: "flex-start", flexWrap: "wrap" }}>
+            <div style={{ flex: 1 }}>
+              <div className="topik">Keahlian Mencerminkan Pengetahuan</div>
+              <p className="tentang-p">
                 Saya terus belajar dan mengembangkan diri di bidang teknologi web untuk memberikan hasil terbaik.
               </p>
-              <div className="inline-flex items-center gap-4 px-8 py-5 border-2 border-blue-300 rounded-xl bg-blue-50 shadow shadow-blue-100">
-                <div className="text-6xl font-extrabold text-blue-300">10</div>
-                <div className="text-sm text-gray-500 leading-relaxed">Tahun<br />Pengalaman</div>
+              <div className="pengalaman-box">
+                <div className="angka">10</div>
+                <div className="keterangan">Tahun<br />Pengalaman</div>
               </div>
             </div>
-            <div className="flex-1 flex flex-col gap-5">
+            <div style={{ flex: 1 }}>
               {[
                 { nama: "C++", persen: 90 },
                 { nama: "JavaScript", persen: 80 },
                 { nama: "HTML", persen: 70 },
                 { nama: "CSS", persen: 60 },
               ].map(({ nama, persen }) => (
-                <div key={nama} className="bg-blue-50 border-2 border-blue-200 rounded-xl p-5 hover:border-blue-300 hover:translate-x-1 transition-all duration-300">
-                  <div className="font-semibold text-black mb-1">{nama}</div>
-                  <div className="text-blue-300 font-bold text-sm mb-2">{persen}%</div>
-                  <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-                    <div className="h-full bg-blue-300 rounded-full" style={{ width: `${persen}%` }}></div>
+                <div key={nama} className="kotak-keahlian-item">
+                  <div className="skill-nama">{nama}</div>
+                  <div className="skill-persen">{persen}%</div>
+                  <div style={{ width: "100%", height: 8, backgroundColor: "#ddd", borderRadius: 4, overflow: "hidden" }}>
+                    <div className="bar-fill" style={{ width: `${persen}%` }}></div>
                   </div>
                 </div>
               ))}
@@ -219,22 +471,20 @@ export default function Home() {
       </section>
 
       {/* LAYANAN */}
-      <section id="layanan" className="min-h-screen px-[9%] py-24 bg-blue-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-4xl md:text-5xl font-bold border-b-4 border-blue-300 pb-2">Layanan Saya</span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section id="layanan" style={{ minHeight: "100vh", padding: "8rem 9%", backgroundColor: "#f0f9ff" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div className="judul-section"><span>Layanan Saya</span></div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "2.5rem" }}>
             {[
               { icon: "fa-desktop", judul: "Pengembangan Web", desc: "Membangun website modern yang responsif dan cepat sesuai kebutuhan klien." },
               { icon: "fa-paint-brush", judul: "Desain Grafis", desc: "Membuat desain visual yang menarik dan profesional untuk berbagai kebutuhan." },
               { icon: "fa-mobile-alt", judul: "Desain UI/UX", desc: "Merancang antarmuka pengguna yang intuitif dan menyenangkan untuk digunakan." },
               { icon: "fa-code", judul: "Pemrograman", desc: "Mengembangkan aplikasi dengan kode yang bersih, efisien, dan mudah dipelihara." },
             ].map(({ icon, judul, desc }) => (
-              <div key={judul} className="bg-white border-2 border-blue-200 rounded-2xl p-10 text-center hover:-translate-y-2 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-100 transition-all duration-300">
-                <div className="text-5xl text-blue-300 mb-5"><i className={`fas ${icon}`}></i></div>
-                <div className="text-lg font-semibold mb-3">{judul}</div>
-                <p className="text-sm text-gray-500 leading-relaxed">{desc}</p>
+              <div key={judul} className="layanan-card">
+                <div className="layanan-ikon"><i className={`fas ${icon}`}></i></div>
+                <div className="layanan-topik">{judul}</div>
+                <p className="layanan-p">{desc}</p>
               </div>
             ))}
           </div>
@@ -242,33 +492,32 @@ export default function Home() {
       </section>
 
       {/* KONTAK */}
-      <section id="kontak" className="min-h-[60vh] px-[9%] py-24 bg-gradient-to-br from-white to-blue-50 flex flex-col items-center justify-center text-center">
-        <div className="text-center mb-12">
-          <span className="text-4xl md:text-5xl font-bold border-b-4 border-blue-300 pb-2">Hubungi Saya</span>
-        </div>
-        <div className="max-w-lg">
-          <div className="text-2xl md:text-3xl font-bold mb-4">Ada Proyek yang Ingin Dibahas?</div>
-          <p className="text-base text-gray-500 leading-loose mb-10">
+      <section id="kontak" style={{
+        minHeight: "60vh", padding: "8rem 9%",
+        background: "linear-gradient(135deg, #ffffff 40%, #e8f8ff 100%)",
+        display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center"
+      }}>
+        <div className="judul-section"><span>Hubungi Saya</span></div>
+        <div style={{ maxWidth: 560 }}>
+          <div className="kontak-topik">Ada Proyek yang Ingin Dibahas?</div>
+          <p className="kontak-p">
             Jangan ragu untuk menghubungi saya. Saya siap membantu mewujudkan ide-ide kreatif Anda.
           </p>
-          <a
-            href="https://wa.me/+6285738454808"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3 border-2 border-blue-300 text-blue-300 font-semibold rounded-full tracking-widest hover:bg-blue-300 hover:text-white hover:shadow-lg hover:scale-105 transition-all duration-300"
-          >
+          <a href="https://wa.me/+6285738454808" target="_blank" rel="noopener noreferrer" className="tombol">
             <i className="fa-brands fa-whatsapp"></i> Mari Mengobrol
           </a>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-blue-50 border-t-2 border-blue-200 py-6 text-center">
-        <span className="text-sm text-gray-500">
-          Dibuat oleh{" "}
-          <a href="#" className="text-blue-300 font-semibold hover:opacity-70 transition-opacity">MeSayz</a>
-          {" "}&copy; 2026 Semua Hak Dilindungi
-        </span>
+      <footer style={{ backgroundColor: "#e8f8ff", borderTop: "2px solid lightblue", padding: "2.5rem 9%", textAlign: "center" }}>
+        <div className="teks-footer">
+          <span>
+            Dibuat oleh{" "}
+            <a href="#">MeSayz</a>
+            {" "}&copy; 2026 Semua Hak Dilindungi
+          </span>
+        </div>
       </footer>
 
     </main>
