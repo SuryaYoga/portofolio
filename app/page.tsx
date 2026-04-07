@@ -283,7 +283,6 @@ export default function Home() {
         }
         footer .teks-footer a:hover { opacity: 0.7; }
 
-        /* MOBILE NAV */
         .mobile-nav-link {
           display: block;
           font-size: 1.8rem;
@@ -303,16 +302,46 @@ export default function Home() {
           box-shadow: 0 0 25px rgba(173,216,230,0.5);
         }
 
+        /* Container utama beranda - foto kiri, teks kanan di desktop */
+        .beranda-container {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          gap: 8rem;
+          width: 100%;
+        }
+
+        /* Mobile: foto di atas, teks di bawah */
         @media (max-width: 995px) {
+          .beranda-container {
+            flex-direction: column;
+            padding-top: 4rem;
+            text-align: center;
+          }
+          .beranda-container .beranda-teks {
+            text-align: center;
+          }
+          .beranda-container .beranda-teks .konten-p {
+            margin: 0 auto 1rem;
+          }
+          .beranda-container .beranda-teks .sosial-wrap {
+            justify-content: center;
+          }
           .gambar-profil { width: 60vw; }
           .gambar-tentang { width: 60vw; margin: 0 auto; display: block; }
           .h1-hero { font-size: 4.5rem; }
           .teks-animasi-wrap { font-size: 2.4rem; min-height: 10rem; }
-          .konten-p { margin: 0 auto 1rem; }
+          .detail-tentang { flex-direction: column !important; gap: 4rem !important; text-align: center; }
+          .detail-keahlian { flex-direction: column !important; gap: 4rem !important; }
+          #beranda { padding-top: 12rem !important; }
         }
+
         @media (max-width: 540px) {
           .h1-hero { font-size: 3.5rem; }
           .teks-animasi-wrap { font-size: 2rem; min-height: 11rem; }
+          #beranda { padding-left: 5% !important; padding-right: 5% !important; padding-top: 14rem !important; }
+          #tentang, #keahlian, #layanan, #kontak { padding-left: 5% !important; padding-right: 5% !important; }
         }
       `}</style>
 
@@ -380,15 +409,20 @@ export default function Home() {
 
       {/* BERANDA */}
       <section id="beranda" style={{
-        minHeight: "100vh", padding: "5rem 9%",
-        display: "flex", justifyContent: "center", alignItems: "center",
+        minHeight: "100vh",
+        padding: "10rem 9% 5rem",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
         background: "linear-gradient(135deg, #ffffff 60%, #e8f8ff 100%)"
       }}>
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "8rem", width: "100%", flexWrap: "wrap-reverse" }}>
-          <div>
+        <div className="beranda-container">
+          {/* FOTO — tampil pertama (atas) di mobile, kiri di desktop */}
+          <div className="beranda-foto">
             <img src="/say.png" alt="Foto Yoga" className="gambar-profil" />
           </div>
-          <div style={{ flex: "0 0 480px", maxWidth: "100%" }}>
+          {/* TEKS — tampil kedua (bawah) di mobile, kanan di desktop */}
+          <div className="beranda-teks" style={{ flex: "0 0 480px", maxWidth: "100%" }}>
             <h1 className="h1-hero">Hei, Saya <span>Yoga</span></h1>
             <div className="teks-animasi-wrap">
               Saya seorang{" "}
@@ -397,7 +431,7 @@ export default function Home() {
             <p className="konten-p">
               Saya adalah pengembang web yang fokus membuat pengalaman digital jadi lebih menarik, simpel, dan berfungsi dengan baik.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap" }}>
+            <div className="sosial-wrap" style={{ display: "flex", flexWrap: "wrap" }}>
               {[
                 { href: "https://github.com/SuryaYoga", icon: "fa-github" },
                 { href: "https://www.instagram.com/surya.adi.prayoga/", icon: "fa-instagram" },
@@ -420,7 +454,7 @@ export default function Home() {
       <section id="tentang" style={{ minHeight: "100vh", padding: "8rem 9%", backgroundColor: "#f0f9ff" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <div className="judul-section"><span>Tentang Saya</span></div>
-          <div style={{ display: "flex", alignItems: "center", gap: "8rem", flexWrap: "wrap" }}>
+          <div className="detail-tentang" style={{ display: "flex", alignItems: "center", gap: "8rem" }}>
             <div>
               <img src="/say.png" alt="Foto Yoga" className="gambar-tentang" />
             </div>
@@ -439,7 +473,7 @@ export default function Home() {
       <section id="keahlian" style={{ minHeight: "100vh", padding: "8rem 9%", backgroundColor: "white" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <div className="judul-section"><span>Keahlian Saya</span></div>
-          <div style={{ display: "flex", gap: "8rem", alignItems: "flex-start", flexWrap: "wrap" }}>
+          <div className="detail-keahlian" style={{ display: "flex", gap: "8rem", alignItems: "flex-start" }}>
             <div style={{ flex: 1 }}>
               <div className="topik">Keahlian Mencerminkan Pengetahuan</div>
               <p className="tentang-p">
